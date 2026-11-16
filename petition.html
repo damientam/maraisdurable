@@ -325,6 +325,7 @@ signatures est ce qui donnera du poids à la démarche du conseil municipal comm
         f.reset();
         msg.className = 'message message--succes';
         msg.textContent = 'Merci, votre signature est enregistrée.';
+        try { sessionStorage.setItem('md-petition-done', '1'); } catch (e) {}
       } else if (!afficherErreur(x.j.error, x.j.field)) {
         throw new Error(x.j.error || 'refus du serveur');
       }
@@ -370,6 +371,7 @@ signatures est ce qui donnera du poids à la démarche du conseil municipal comm
   // Sending without JavaScript: the service redirects to ?merci or ?erreur&error=<code>.
   var q = window.location.search;
   if (/[?&]merci(&|=|$)/.test(q)) {
+    try { sessionStorage.setItem('md-petition-done', '1'); } catch (e) {}
     msg.className = 'message message--succes';
     msg.textContent = 'Merci, votre signature est enregistrée.';
     document.getElementById('signer').scrollIntoView();
